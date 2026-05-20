@@ -1,0 +1,11 @@
+{
+    "name": "sendmail/notification-system",
+    "description": "PHP Email Notification System with Admin Panel",
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "autoload": {
+        "classmap": ["lib/"]
+    }
+}

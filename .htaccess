@@ -1,0 +1,24 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 禁止直接访问敏感目录
+    RewriteRule ^lib/ - [F,L]
+    RewriteRule ^data/ - [F,L]
+    RewriteRule ^config\.php$ - [F,L]
+    RewriteRule ^install\.php$ - [F,L]
+
+    # /backendadmin 重定向到 /backendadmin/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^backendadmin$ backendadmin/index.php [L]
+</IfModule>
+
+# 禁止访问 .sqlite 文件
+<FilesMatch "\.sqlite$">
+    Require all denied
+</FilesMatch>
+
+# 禁止访问隐藏文件
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
